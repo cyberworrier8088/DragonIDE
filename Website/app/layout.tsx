@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Preloader from "./components/Preloader";
+import SmoothScroll from "./components/SmoothScroll";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,23 +15,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DragonIDE",
-  description: "A modern and lightweight IDE for anything",
+  title: "DragonIDE - Lightweight Rust & Tauri code editor",
+  description: "A small desktop code editor built with Rust and Tauri 2. 1.2 MB Windows installer, built-in terminal, git, phone mode, and AI autocomplete",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
 
-        {/* preloader for the app */}
+      <body className="min-h-full flex flex-col bg-[#09090b] text-zinc-100">
+
         <Preloader/>
-
-        {children}
-      
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );
