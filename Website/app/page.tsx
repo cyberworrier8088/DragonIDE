@@ -1,6 +1,4 @@
 import Link from "next/link"
-import { title } from "process"
-import { Item } from "three/examples/jsm/inspector/ui/Item.js";
 
 const FEATURES = [
   {
@@ -53,7 +51,7 @@ export default function Home() {
 
         <section className="mx-auto max-w-4xl px-6 pt-24 pb-20 text-center">
 
-          <p className="inline-block rounded-full border border-[#a78fa]/30 bg-[#a78bfa]/10 px-3.5 py-1 text-xs font-medium text-[#a78bfa]">Rust + Tauri 2 • MIT License</p>
+          <p className="inline-block rounded-full border border-[#a78bfa]/30 bg-[#a78bfa]/10 px-3.5 py-1 text-xs font-medium text-[#a78bfa]">Rust + Tauri 2 • MIT License</p>
 
           <h1 className="mt-6 text-4xl font-bold tracking">A small, fast code editor built with{" "} <span className="text-[#a78bfa]">Rust &amp; Tauri</span></h1>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-zinc-400 sm:text-lg">
@@ -63,8 +61,8 @@ export default function Home() {
           </p>
 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-            <a href="#downloads" className="rounded-lg bg-[#a78fa] px-6 py-3 text-sm font-semibold text-zinc-950 hover:bg-[#b794f4] transition-colors">Download DragonIDE</a>
-            <a href="https://github.com/cyberworrier8088/DragonIDE/releases/latest" target="_blank" rel="noreferrer" className="rounded-lg border border-zinc-800 bg-zinc-900 px-6 py-3 text-sm font-semibold text-zinc-200 hover:border-zinc-700 transition-colors">Leatest Release</a>
+            <a href="#downloads" className="rounded-lg bg-[#a78bfa] px-6 py-3 text-sm font-semibold text-zinc-950 hover:bg-[#b794f4] transition-colors">Download DragonIDE</a>
+            <a href="https://github.com/cyberworrier8088/DragonIDE/releases/latest" target="_blank" rel="noreferrer" className="rounded-lg border border-zinc-800 bg-zinc-900 px-6 py-3 text-sm font-semibold text-zinc-200 hover:border-zinc-700 transition-colors">Latest Release</a>
           </div>
         </section>
 
@@ -73,7 +71,7 @@ export default function Home() {
 
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((Item) => (
-              <div key={Item.title} className="rounded-xl border border-zinc-800/90 bg-zinc-900/40 pt-6">
+              <div key={Item.title} className="rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-6">
               <h3 className="text-base font-semibold text-white">{Item.title}</h3>
               <p className="mt-2 text-sm leading-6 text-zinc-400">{Item.description}</p> 
               </div>                     
