@@ -1,4 +1,5 @@
 import Link from "next/link"
+import DownloadsSection from "./components/DownloadsSection";
 
 const FEATURES = [
   {
@@ -78,6 +79,8 @@ export default function Home() {
             ))}
           </div>
         </section>
+
+        <DownloadsSection/>
       </main>
     </div>
   );
