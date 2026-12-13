@@ -35,26 +35,21 @@ function formatBytes(bytes: number): string {
     return mb >= 1 ? `${mb.toFixed(1)} MB` : `${(bytes / 1024).toFixed(0)} KB`;
 }
 
-function pickPrimaryAsset(assets: ReleaseAsset[], os: OsKind): ReleaseAsset | undefined {
-    const lower = (a: ReleaseAsset) => a.name.toLowerCase();
-    if (os === "macos") {
-        return assets.find((a) => lower(a).endsWith(".dmg")) ?? assets[0];
+
+function pickPrimaryAsset(
+    assets: ReleaseAsset[],
+    os: OsKind
+): ReleaseAsset | undefined {
+
+    const extensions = os === "windows" ? [".exe", ".msi"] : os === "macos" ? [".dmg"] : [".appimage", ".deb", ".rpm"];
+
+    for (const extension of extensions) {
+        const match = assets.find((asset) => asset.name.toLocaleLowerCase().endsWith(extension));
+
+        if (match) return match;
     }
 
-    if (os === "linux") {
-        return (
-            assets.find((a) => lower(a).endsWith(".appimage")) ??
-            assets.find((a) => lower(a).endsWith(".deb")) ??
-            assets.find((a) => lower(a).endsWith(".rpm")) ??
-            assets[0]
-        );
-    }
-
-    return (
-        assets.find((a) => lower(a).endsWith(".exe")) ??
-        assets.find((a) => lower(a).endsWith(".msi")) ??
-        assets[0]
-    );
+    return undefined;
 }
 
 
@@ -91,7 +86,23 @@ export default function DownloadsSection() {
 
 const latest = releases[0];
 const olderReleases = releases.slice(1);
-const primaryAsset = latest ? pickPrimaryAsset(latest.assets, selectedOs) : undefined
+const availableAssets = latest ? latest.assets.filter((asset) => {
+    const name = asset.name.toLowerCase();
+
+    if (selectedOs === "windows") {
+        return name.endsWith(".exe") || name.endsWith(".msi");
+    }
+
+    if (selectedOs === "macos") {
+        return name.endsWith(".dmg");
+    }
+
+    return [".appimage", ".deb", ".rpm"].some((ext) =>
+        name.endsWith(ext)
+    );
+}) : [];
+
+const primaryAsset = pickPrimaryAsset(availableAssets, selectedOs);
 
 return (
     <section id="downloads" className="mx-auto max-w-6xl px-6 py-20">
@@ -157,13 +168,21 @@ return (
 
             {/* All assets in latest release */}
             <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {latest.assets.map((asset) => (
+                {availableAssets.map((asset) => (
                     <a key={asset.id} href={asset.browser_download_url} download={asset.name} className="flex items-center justify-between rounded-xl border border-zinc-800 bg-zinc-950/70 px-4 py-3 text-sm hover:border-[#a78bfa]/60 transition-colors">
                         <span className="truncate font-mono text-xs text-zinc-200">{asset.name}</span>
                         <span className="ml-3 shrink-0 text-xs text-zinc-400">{formatBytes(asset.size)}</span>
                     </a>
                 ))}
             </div>
+
+            {availableAssets.length === 0 && (
+                <p className="mt-4 text-sm text-zinc-400">
+                    No installer is available for this operating system in the latest release.{" "}
+
+                    <a href="https://github.com/cyberworrier8088/DragonIDE/releases/latest" target="_blank" rel="noreferrer"></a>
+                </p>
+            )}
 
             {/* Older Releases Toggle & List */}
             {olderReleases.length > 0 && (
