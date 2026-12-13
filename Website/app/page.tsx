@@ -3,16 +3,16 @@ import DownloadsSection from "./components/DownloadsSection";
 
 const FEATURES = [
   {
-    title: "1.2MB Native Footprint",
-    description: "Built with Tauri 2 and Rust using plain HTML, CSS, and JS-no bundled browser or node_modukes.",
+    title: "1.2 MB Windows installer",
+    description: "Built with Tauri 2 and Rust using plain HTML, CSS, and JS--no bundled browser or node_modules.",
   },
   {
     title: "Run Rust, JS & Python",
-    description: "Execute file directly with output in an intergrated terminal, plus drag-to-reorder tabs and regex search.",
+    description: "Execute file directly with output in an integrated terminal, plus drag-to-reorder tabs and regex search.",
   },
   {
     title: "Built-In Source Control",
-    description: "Review changes, stage, unstage, commit, push, pull, and initilize repositories right inside the editor.",
+    description: "Review changes, stage, unstage, commit, push, pull, and initialize repositories right inside the editor.",
   },
   {
     title: "Phone Mode Over Wi-Fi",
@@ -20,7 +20,7 @@ const FEATURES = [
   },
   {
     title: "AI Ghost-Text Autocomplete",
-    description: "Accerpt inline suggestions with Tab using your own API key or a local model via Ollama or LM Studio.",
+    description: "Accept inline suggestions with Tab using your own API key or a local model via Ollama or LM Studio.",
   },
   {
     title: "Themes & File Safety",
@@ -54,7 +54,7 @@ export default function Home() {
 
           <p className="inline-block rounded-full border border-[#a78bfa]/30 bg-[#a78bfa]/10 px-3.5 py-1 text-xs font-medium text-[#a78bfa]">Rust + Tauri 2 • MIT License</p>
 
-          <h1 className="mt-6 text-4xl font-bold tracking">A small, fast code editor built with{" "} <span className="text-[#a78bfa]">Rust &amp; Tauri</span></h1>
+          <h1 className="mt-6 text-4xl font-bold tracking-tight">A small, fast code editor built with{" "} <span className="text-[#a78bfa]">Rust &amp; Tauri</span></h1>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-zinc-400 sm:text-lg">
             Files, search, Git, running code, and the terminal are handled in Rust.
             No framework bloat, no heavy bundle—just a 1.2 MB Windows installer and

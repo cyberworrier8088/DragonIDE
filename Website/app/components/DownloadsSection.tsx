@@ -180,7 +180,7 @@ return (
                 <p className="mt-4 text-sm text-zinc-400">
                     No installer is available for this operating system in the latest release.{" "}
 
-                    <a href="https://github.com/cyberworrier8088/DragonIDE/releases/latest" target="_blank" rel="noreferrer"></a>
+                    <a href="https://github.com/cyberworrier8088/DragonIDE/releases/latest" target="_blank" rel="noreferrer" className="text-[#a78bfa] underline">View GitHub releases</a>
                 </p>
             )}
 
