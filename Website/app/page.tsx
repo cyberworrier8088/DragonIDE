@@ -1,5 +1,6 @@
 import Link from "next/link"
 import DownloadsSection from "./components/DownloadsSection";
+import HeroSection from "./components/HeroSection";
 
 const FEATURES = [
   {
@@ -50,22 +51,7 @@ export default function Home() {
 
       <main className="flex-1">
 
-        <section className="mx-auto max-w-4xl px-6 pt-24 pb-20 text-center">
-
-          <p className="inline-block rounded-full border border-[#a78bfa]/30 bg-[#a78bfa]/10 px-3.5 py-1 text-xs font-medium text-[#a78bfa]">Rust + Tauri 2 • MIT License</p>
-
-          <h1 className="mt-6 text-4xl font-bold tracking-tight">A small, fast code editor built with{" "} <span className="text-[#a78bfa]">Rust &amp; Tauri</span></h1>
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-zinc-400 sm:text-lg">
-            Files, search, Git, running code, and the terminal are handled in Rust.
-            No framework bloat, no heavy bundle—just a 1.2 MB Windows installer and
-            tools that stay out of your way.
-          </p>
-
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-            <a href="#downloads" className="rounded-lg bg-[#a78bfa] px-6 py-3 text-sm font-semibold text-zinc-950 hover:bg-[#b794f4] transition-colors">Download DragonIDE</a>
-            <a href="https://github.com/cyberworrier8088/DragonIDE/releases/latest" target="_blank" rel="noreferrer" className="rounded-lg border border-zinc-800 bg-zinc-900 px-6 py-3 text-sm font-semibold text-zinc-200 hover:border-zinc-700 transition-colors">Latest Release</a>
-          </div>
-        </section>
+        <HeroSection/>
 
         <section id="features" className="mx-auto max-w-6xl px-6 py-16">
           <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">What DragonIDE Does</h2>

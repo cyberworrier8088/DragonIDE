@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Preloader from "./components/Preloader";
 import SmoothScroll from "./components/SmoothScroll";
 import CustomCursor from "./components/CustomCursor";
 
@@ -30,7 +29,6 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-[#09090b] text-zinc-100">
 
         <CustomCursor/>
-        <Preloader/>
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
