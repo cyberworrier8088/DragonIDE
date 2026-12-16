@@ -1,6 +1,7 @@
 import Link from "next/link"
 import DownloadsSection from "./components/DownloadsSection";
 import HeroSection from "./components/HeroSection";
+import FeaturesMotion from "./components/FeaturesMotion";
 
 const FEATURES = [
   {
@@ -53,17 +54,51 @@ export default function Home() {
 
         <HeroSection/>
 
-        <section id="features" className="mx-auto max-w-6xl px-6 py-16">
-          <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">What DragonIDE Does</h2>
+        <section id="features" className="relative mx-auto max-w-6xl px-6 py-24 sm:py-32">
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map((Item) => (
-              <div key={Item.title} className="rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-6">
-              <h3 className="text-base font-semibold text-white">{Item.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-zinc-400">{Item.description}</p> 
-              </div>                     
-            ))}
+          <FeaturesMotion />
+
+          <div className="grid gap-8 border-t border-zinc-700/70 pt-7 md:grid-cols-[1fr_2fr]">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#a78bfa]">
+                01 / The editor
+              </p>
+            </div>
+
+            <div>
+              <h2 className="features-heading max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-white sm:text-5xl lg:text-6xl">
+                Tools you need.
+                <span className="block text-zinc-500">Nothing you don't.</span>
+
+              </h2>
+
+              <p className="mt-6 max-w-xl text-base leading-7 text-zinc-400">
+                The essentials for writing, running, and managing code, in one lightweight editor.
+              </p>
+            </div>
           </div>
+
+          <div className="mt-20 divide-y divide-zinc-800 border-y border-zinc-800">
+            {FEATURES.map((features, index) => (
+              <article key={features.title} className="feature-row grid gap-3 py-8 md:grid-cols-[80px_minmax(0,1fr)_minmax(0,0.9fr)] md:items-baseline md:gap-8 md:py-10">
+
+                <span className="font-mono text-xs text-[#a78bfa]">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+
+                <h3 className="text-xl font-medium tracking-tight text-white sm:text-2xl">
+                  {features.title}
+                </h3>
+
+                <p className="max-w-md text-sm leading-7 text-zinc-400">
+                  {features.description}
+                </p>
+
+              </article>
+            ))}
+
+          </div>
+
         </section>
 
         <DownloadsSection/>
