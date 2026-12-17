@@ -52,7 +52,7 @@ export default function Home() {
 
       <main className="flex-1">
 
-        <HeroSection/>
+        <HeroSection />
 
         <section id="features" className="relative mx-auto max-w-6xl px-6 py-24 sm:py-32">
 
@@ -68,7 +68,7 @@ export default function Home() {
             <div>
               <h2 className="features-heading max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-white sm:text-5xl lg:text-6xl">
                 Tools you need.
-                <span className="block text-zinc-500">Nothing you don't.</span>
+                <span className="block text-zinc-500">Nothing you don&apos;t.</span>
 
               </h2>
 
@@ -101,7 +101,7 @@ export default function Home() {
 
         </section>
 
-        <DownloadsSection/>
+        <DownloadsSection />
       </main>
     </div>
   );

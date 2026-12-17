@@ -1,22 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
 export default function CustomCursor() {
     const dotRef = useRef<HTMLDivElement>(null);
     const ringRef = useRef<HTMLDivElement>(null);
-    const [enabled, setEnabled] = useState(false);
 
     useEffect(() => {
         const finePointer = window.matchMedia("(pointer: fine)").matches;
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         if (!finePointer || reducedMotion) return;
-
-        if (!enabled) {
-            setEnabled(true);
-            return;
-        }
 
         const dot = dotRef.current;
         const ring = ringRef.current;
@@ -45,7 +39,7 @@ export default function CustomCursor() {
 
         const onOver = (e: Event) => {
             const target = e.target as HTMLElement | null;
-            const interactive  = target?.closest('a, button, [role="button"], [data-cursor="interactive"]');
+            const interactive = target?.closest('a, button, [role="button"], [data-cursor="interactive"]');
             gsap.to(ring, {
                 scale: interactive ? 1.75 : 1,
                 borderColor: interactive ? "rgba(167, 139, 250, 0.95)" : "rgba(167, 139, 250, 0.45)",
@@ -87,15 +81,12 @@ export default function CustomCursor() {
             window.removeEventListener("pointerup", onUp);
             document.removeEventListener("pointerleave", onLeave);
         };
-    }, [enabled]);
-
-    if (!enabled) return null;
-
+    }, []);
     return (
         <>
-        <div ref={ringRef} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-[9998] h-8 w-8 rounded-full border border-[#a78bfa]/45 will-change-transform"/>
+            <div ref={ringRef} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-[9998] h-8 w-8 rounded-full border border-[#a78bfa]/45 will-change-transform" />
 
-        <div ref={dotRef} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-[9999] h-2 w-2 rounded-full bg-[#a78bfa] will-change-transform" />
+            <div ref={dotRef} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-[9999] h-2 w-2 rounded-full bg-[#a78bfa] will-change-transform" />
         </>
     )
 }
