@@ -26,6 +26,7 @@ export default function CustomCursor() {
         const ringY = gsap.quickTo(ring, "y", { duration: 0.36, ease: "power3.out" });
 
         let visible = false;
+        let lockedTarget: HTMLElement | null = null;
 
         const onMove = (enabled: PointerEvent) => {
             if (!visible) {
@@ -35,21 +36,42 @@ export default function CustomCursor() {
 
             dotX(enabled.clientX);
             dotY(enabled.clientY);
-            ringX(enabled.clientX);
-            ringY(enabled.clientY);
+
+            if (!lockedTarget) {
+                ringX(enabled.clientX);
+                ringY(enabled.clientY);
+            }
         };
 
         const onOver = (e: Event) => {
             const target = e.target as HTMLElement | null;
-            const interactive = target?.closest('a, button, [role="button"], [data-cursor="interactive"]');
-            gsap.to(ring, {
-                scale: interactive ? 1.75 : 1,
-                borderColor: interactive ? "rgba(167, 139, 250, 0.95)" : "rgba(167, 139, 250, 0.45)",
-                backgroundColor: interactive ? "rgba(167, 139, 250, 0.12)" : "transparent",
-                duration: 0.22,
-                ease: "power2.out",
-                overwrite: "auto",
-            });
+            const interactive = target?.closest<HTMLElement>('a, button, [role="button"], [data-cursor="interactive"]') ?? null;
+            lockedTarget = interactive;
+
+            if (interactive) {
+                const rect = interactive.getBoundingClientRect();
+
+                gsap.to(ring, {
+                    x: rect.left + rect.width / 2,
+                    y: rect.top + rect.height / 2,
+                    width: rect.width + 16,
+                    height: rect.height + 16,
+                    scale: 1,
+                    duration: 0.45,
+                    ease: "back.out(1.25)",
+                    overwrite: "auto",
+                });
+            } else {
+                gsap.to(ring, {
+                    width: 32,
+                    height: 32,
+                    scale: 1,
+                    duration: 0.35,
+                    ease: "power3.out",
+                    overwrite: "auto",
+                });
+            }
+
             gsap.to(dot, {
                 scale: interactive ? 0.5 : 1,
                 duration: 0.2,
@@ -70,11 +92,27 @@ export default function CustomCursor() {
             gsap.to([dot, ring], { opacity: 0, duration: 0.2, overwrite: "auto" });
         };
 
+        const updateLockedPosition = () => {
+            if (!lockedTarget) return;
+
+            const rect = lockedTarget.getBoundingClientRect();
+
+            gsap.to(ring, {
+                x: rect.left + rect.width / 2,
+                y: rect.top + rect.height / 2,
+                duration: 0.15,
+                ease: "power2.out",
+                overwrite: "auto",
+            });
+        };
+
         window.addEventListener("pointermove", onMove, { passive: true });
         document.addEventListener("pointerover", onOver, { passive: true });
         window.addEventListener("pointerdown", onDown, { passive: true });
         window.addEventListener("pointerup", onUp, { passive: true });
         window.addEventListener("pointerleave", onLeave);
+        window.addEventListener("scroll", updateLockedPosition, { passive: true });
+        window.addEventListener("resize", updateLockedPosition);
 
         return () => {
             window.removeEventListener("pointermove", onMove);
@@ -82,13 +120,26 @@ export default function CustomCursor() {
             window.removeEventListener("pointerdown", onDown);
             window.removeEventListener("pointerup", onUp);
             document.removeEventListener("pointerleave", onLeave);
+            window.removeEventListener("scroll", updateLockedPosition);
+            window.removeEventListener("resize", updateLockedPosition);
 
             document.documentElement.classList.remove("dragon-cursor-active");
         };
     }, []);
     return (
         <>
-            <div ref={ringRef} aria-hidden="true" className="pointer-events-none opacity-0 fixed top-0 left-0 z-[9998] h-8 w-8 rounded-full border border-[#a78bfa]/45 will-change-transform" />
+
+            <div
+                ref={ringRef}
+                aria-hidden="true"
+                className="pointer-events-none opacity-0 fixed top-0 left-0 z-[9998] h-8 w-8 will-change-transform"
+            >
+                <span className="absolute left-0 top-0 h-2 w-2 border-l border-t border-[#a78bfa]" />
+                <span className="absolute right-0 top-0 h-2 w-2 border-r border-t border-[#a78bfa]" />
+                <span className="absolute bottom-0 left-0 h-2 w-2 border-b border-l border-[#a78bfa]" />
+                <span className="absolute bottom-0 right-0 h-2 w-2 border-b border-r border-[#a78bfa]" />
+            </div>
+
 
             <div ref={dotRef} aria-hidden="true" className="pointer-events-none opacity-0 fixed top-0 left-0 z-[9999] h-2 w-2 rounded-full bg-[#a78bfa] will-change-transform" />
         </>
