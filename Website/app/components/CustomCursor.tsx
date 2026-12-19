@@ -22,11 +22,10 @@ export default function CustomCursor() {
 
         const dotX = gsap.quickTo(dot, "x", { duration: 0.12, ease: "power3.out" });
         const dotY = gsap.quickTo(dot, "y", { duration: 0.12, ease: "power3.out" });
-        const ringX = gsap.quickTo(ring, "x", { duration: 0.36, ease: "power3.out" });
-        const ringY = gsap.quickTo(ring, "y", { duration: 0.36, ease: "power3.out" });
 
         let visible = false;
         let lockedTarget: HTMLElement | null = null;
+        let scanTimeline: gsap.core.Timeline | null = null;
 
         const onMove = (enabled: PointerEvent) => {
             if (!visible) {
@@ -38,15 +37,47 @@ export default function CustomCursor() {
             dotY(enabled.clientY);
 
             if (!lockedTarget) {
-                ringX(enabled.clientX);
-                ringY(enabled.clientY);
+                gsap.to(ring, {
+                    x: enabled.clientX,
+                    y: enabled.clientY,
+                    duration: 0.36,
+                    ease: "power3.out",
+                    overwrite: "auto",
+                });
             }
         };
 
         const onOver = (e: Event) => {
             const target = e.target as HTMLElement | null;
             const interactive = target?.closest<HTMLElement>('a, button, [role="button"], [data-cursor="interactive"]') ?? null;
+
+            const previousTarget = lockedTarget;
+
+            if (previousTarget === interactive) return;
+
             lockedTarget = interactive;
+
+            const scan = ring.querySelector<HTMLElement>("[data-cursor-scan]");
+
+            if (scan && previousTarget !== interactive) {
+                scanTimeline?.kill();
+                scanTimeline = null;
+                gsap.set(scan, { opacity: 0, y: 0 });
+
+                if (interactive?.id === "demo") {
+                    scanTimeline = gsap.timeline({ delay: 0.45 }).to(scan, {
+                        opacity: 0.9,
+                        duration: 0.12,
+                    }).to(scan, {
+                        y: () => Math.max(0, ring.offsetHeight - 16),
+                        duration: 0.8,
+                        ease: "power1.inOut",
+                    }).to(scan, {
+                        opacity: 0,
+                        duration: 0.18,
+                    });
+                }
+            }
 
             if (interactive) {
                 const rect = interactive.getBoundingClientRect();
@@ -89,7 +120,21 @@ export default function CustomCursor() {
 
         const onLeave = () => {
             visible = false;
-            gsap.to([dot, ring], { opacity: 0, duration: 0.2, overwrite: "auto" });
+            lockedTarget = null;
+
+            scanTimeline?.kill();
+            scanTimeline = null;
+
+            const scan = ring.querySelector<HTMLElement>("[data-cursor-scan]");
+            if (scan) {
+                gsap.set(scan, { opacity: 0, y: 0 });
+            }
+
+            gsap.to([dot, ring], {
+                opacity: 0,
+                duration: 0.2,
+                overwrite: "auto",
+            });
         };
 
         const updateLockedPosition = () => {
@@ -123,6 +168,9 @@ export default function CustomCursor() {
             window.removeEventListener("scroll", updateLockedPosition);
             window.removeEventListener("resize", updateLockedPosition);
 
+            scanTimeline?.kill();
+            gsap.killTweensOf([dot, ring]);
+
             document.documentElement.classList.remove("dragon-cursor-active");
         };
     }, []);
@@ -138,6 +186,7 @@ export default function CustomCursor() {
                 <span className="absolute right-0 top-0 h-2 w-2 border-r border-t border-[#a78bfa]" />
                 <span className="absolute bottom-0 left-0 h-2 w-2 border-b border-l border-[#a78bfa]" />
                 <span className="absolute bottom-0 right-0 h-2 w-2 border-b border-r border-[#a78bfa]" />
+                <span data-cursor-scan className="pointer-events-none absolute inset-x-2 top-2 h-px bg-gradient-to-r from-transparent via-[#c4b5fd] to-transparent opacity-0"></span>
             </div>
 
 
