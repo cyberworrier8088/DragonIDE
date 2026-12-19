@@ -87,3 +87,13 @@ body {
   transform: scaleX(0);
   transform-origin: left;
 }
+
+
+/* use the DragonIDE cursor only when it is active. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+
+  html.dragon-cursor-active,
+  html.dragon-cursor-active * {
+    cursor: none !important;
+  }
+}

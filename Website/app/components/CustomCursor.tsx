@@ -16,6 +16,8 @@ export default function CustomCursor() {
         const ring = ringRef.current;
         if (!dot || !ring) return;
 
+        document.documentElement.classList.add("dragon-cursor-active");
+
         gsap.set([dot, ring], { xPercent: -50, yPercent: -50, opacity: 0 });
 
         const dotX = gsap.quickTo(dot, "x", { duration: 0.12, ease: "power3.out" });
@@ -80,6 +82,8 @@ export default function CustomCursor() {
             window.removeEventListener("pointerdown", onDown);
             window.removeEventListener("pointerup", onUp);
             document.removeEventListener("pointerleave", onLeave);
+
+            document.documentElement.classList.remove("dragon-cursor-active");
         };
     }, []);
     return (
