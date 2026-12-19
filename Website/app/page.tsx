@@ -40,15 +40,17 @@ export default function Home() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Link href="/" className="text-lg font-bold tracking-tight text-white">Dragon<span className="text-[#a78bfa]">IDE</span></Link>
 
-          <nav className="flex items-center gap-6 text-sm text-zinc-400">
-            <a href="#features" className="hover:text-white transition-colors">Features</a>
+          <nav aria-label="Main navigation" className="flex items-center gap-2 text-xs sm:gap-6 sm:text-sm">
 
-            <a href="#downloads" className="hover:text-white transition-colors">Downloads</a>
+            <a href="#features" className="hidden sm:inline text-zinc-400 transition-colors hover:text-white">Features</a>
 
-            <a href="https://github.com/cyberworrier8088/DragonIDE" target="_blank" rel="noreferrer" className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 text-zinc-200 hover:border-[#a78bfa]/60 transition-colors">GitHub</a>
+            <a href="#downloads" className="inline-flex min-h-10 items-center rounded-md bg-[#a78bfa] px-3 font-semibold text-zinc-950 transition-colors hover:bg-[#c4b5fd]">Download</a>
+
+            <a href="https://github.com/cyberworrier8088/DragonIDE" target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center rounded-md border border-zinc-800 bg-zinc-900 px-3 text-zinc-200 transition-colors hover:border-[#a78bfa]/60 sm:min-h-0 sm:py-1.5">GitHub</a>
           </nav>
+
         </div>
-      </header>
+      </header >
 
       <main className="flex-1">
 
@@ -103,6 +105,6 @@ export default function Home() {
 
         <DownloadsSection />
       </main>
-    </div>
+    </div >
   );
 }

@@ -84,9 +84,9 @@ export default function CustomCursor() {
     }, []);
     return (
         <>
-            <div ref={ringRef} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-[9998] h-8 w-8 rounded-full border border-[#a78bfa]/45 will-change-transform" />
+            <div ref={ringRef} aria-hidden="true" className="pointer-events-none opacity-0 fixed top-0 left-0 z-[9998] h-8 w-8 rounded-full border border-[#a78bfa]/45 will-change-transform" />
 
-            <div ref={dotRef} aria-hidden="true" className="pointer-events-none fixed top-0 left-0 z-[9999] h-2 w-2 rounded-full bg-[#a78bfa] will-change-transform" />
+            <div ref={dotRef} aria-hidden="true" className="pointer-events-none opacity-0 fixed top-0 left-0 z-[9999] h-2 w-2 rounded-full bg-[#a78bfa] will-change-transform" />
         </>
     )
 }
