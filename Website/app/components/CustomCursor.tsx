@@ -89,7 +89,7 @@ export default function CustomCursor() {
                     height: rect.height + 16,
                     scale: 1,
                     duration: 0.45,
-                    ease: "back.out(1.25)",
+                    ease: "elastic.out(0.5, 0.15)",
                     overwrite: "auto",
                 });
             } else {
