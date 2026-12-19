@@ -26,6 +26,7 @@ export default function CustomCursor() {
         let visible = false;
         let lockedTarget: HTMLElement | null = null;
         let scanTimeline: gsap.core.Timeline | null = null;
+        let commandDelay: gsap.core.Tween | null = null;
 
         const onMove = (enabled: PointerEvent) => {
             if (!visible) {
@@ -56,6 +57,34 @@ export default function CustomCursor() {
             if (previousTarget === interactive) return;
 
             lockedTarget = interactive;
+
+            const command = ring.querySelector<HTMLElement>("[data-cursor-command]");
+
+            commandDelay?.kill();
+            commandDelay = null;
+
+            if (command) {
+                gsap.killTweensOf(command);
+                gsap.set(command, { opacity: 0 });
+
+                const href = interactive?.getAttribute("href") ?? "";
+
+                const label = interactive?.id === "demo" ? "Editor preview" : href === "#downloads" ? "Get DragonIDE" : href === "#demo" ? "Watch demo" : interactive?.hasAttribute("download") ? "Download" : href.includes("/releases/") ? "Download" : href.includes("github.com") ? "View source" : "";
+
+                if (interactive && label) {
+                    command.textContent = label;
+
+                    commandDelay = gsap.delayedCall(0.5, () => {
+                        if (lockedTarget !== interactive) return;
+
+                        gsap.to(command, {
+                            opacity: 1,
+                            duration: 0.18,
+                            overwrite: "auto",
+                        });
+                    });
+                }
+            }
 
             const scan = ring.querySelector<HTMLElement>("[data-cursor-scan]");
 
@@ -125,6 +154,16 @@ export default function CustomCursor() {
             scanTimeline?.kill();
             scanTimeline = null;
 
+            commandDelay?.kill();
+            commandDelay = null;
+
+            const command = ring.querySelector<HTMLElement>("[data-cursor-command]");
+
+            if (command) {
+                gsap.killTweensOf(command);
+                gsap.set(command, { opacity: 0 });
+            }
+
             const scan = ring.querySelector<HTMLElement>("[data-cursor-scan]");
             if (scan) {
                 gsap.set(scan, { opacity: 0, y: 0 });
@@ -169,6 +208,13 @@ export default function CustomCursor() {
             window.removeEventListener("resize", updateLockedPosition);
 
             scanTimeline?.kill();
+            commandDelay?.kill();
+
+            const command = ring.querySelector<HTMLElement>("[data-cursor-command]");
+            if (command) {
+                gsap.killTweensOf(command);
+            }
+
             gsap.killTweensOf([dot, ring]);
 
             document.documentElement.classList.remove("dragon-cursor-active");
@@ -187,6 +233,7 @@ export default function CustomCursor() {
                 <span className="absolute bottom-0 left-0 h-2 w-2 border-b border-l border-[#a78bfa]" />
                 <span className="absolute bottom-0 right-0 h-2 w-2 border-b border-r border-[#a78bfa]" />
                 <span data-cursor-scan className="pointer-events-none absolute inset-x-2 top-2 h-px bg-gradient-to-r from-transparent via-[#c4b5fd] to-transparent opacity-0"></span>
+                <span data-cursor-command className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-[#18181b] px-2 py-1 font-mono text-[10px] tracking-wide text-[#c4b5fd] opacity-0"></span>
             </div>
 
 
