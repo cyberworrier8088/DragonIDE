@@ -132,7 +132,7 @@ export default function HeroSection() {
                     </div>
                 </div>
 
-                <div id="demo" data-cursor="interactive" className="hero-stage mt-16 sm:mt-24">
+                <div id="demo" className="hero-stage mt-16 sm:mt-24">
                     <div className="hero-stage-inner overflow-hidden rounded-xl border border-zinc-800 bg-[#111114] shadow-[0_30px_80px_rgba(0,0,0,0.35)]">
 
                         <div className="flex items-center justify-between border-b border-zinc-800 px-4 py-3">

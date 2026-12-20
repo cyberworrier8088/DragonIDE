@@ -203,7 +203,7 @@ export default function CustomCursor() {
             document.removeEventListener("pointerover", onOver);
             window.removeEventListener("pointerdown", onDown);
             window.removeEventListener("pointerup", onUp);
-            document.removeEventListener("pointerleave", onLeave);
+            window.removeEventListener("pointerleave", onLeave);
             window.removeEventListener("scroll", updateLockedPosition);
             window.removeEventListener("resize", updateLockedPosition);
 

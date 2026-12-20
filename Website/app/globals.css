@@ -96,4 +96,8 @@ body {
   html.dragon-cursor-active * {
     cursor: none !important;
   }
+
+  html.dragon-cursor-active video {
+    cursor: auto !important;
+  }
 }
