@@ -10,10 +10,6 @@ DragonIDE's website lets visitors explore the editor's features, watch a product
 
 Built with Next.js, TypeScript, Tailwind CSS, and GSAP, the site includes animated sections, a custom cursor, smooth scrolling, and a draggable background music player. Installer information is fetched from GitHub Releases.
 
-### Screenshots
-
-Add at least one screenshot of the live DragonIDE website here.
-
 ## Getting Started
 
 ### Dependencies
