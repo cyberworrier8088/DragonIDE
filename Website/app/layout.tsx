@@ -17,6 +17,13 @@ const geistMono = Geist_Mono({
 
 
 export const metadata: Metadata = {
+
+  metadataBase: new URL("https://dragonide.app"),
+
+  alternates: {
+    canonical: "/",
+  },
+
   title: "DragonIDE — Lightweight Code Editor",
   description:
     "DragonIDE is a lightweight desktop code editor built with Rust and Tauri. Write and run code, manage Git, search projects, and use an integrated terminal.",
