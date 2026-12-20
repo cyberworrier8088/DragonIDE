@@ -4,6 +4,7 @@ import "./globals.css";
 import SmoothScroll from "./components/SmoothScroll";
 import CustomCursor from "./components/CustomCursor";
 import Preloader from "./components/Preloader";
+import BackgroundMusic from "./components/BackgroundMusic";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -75,6 +76,7 @@ export default function RootLayout({
         <Preloader />
         <CustomCursor />
         <SmoothScroll>{children}</SmoothScroll>
+        <BackgroundMusic />
       </body>
     </html>
   );
