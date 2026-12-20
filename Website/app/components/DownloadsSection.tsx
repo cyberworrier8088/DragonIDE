@@ -127,11 +127,14 @@ export default function DownloadsSection() {
                     <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
                         Download DragonIDE
                     </h2>
+
                     <p className="mt-2 text-sm text-zinc-400">
-                        Direct installer downloads from DragonIDE releases. Windows builds are not code-signed yet—click{" "}
-                        <span className="text-zinc-200">More info</span> then{" "}
-                        <span className="text-zinc-200">Run anyway</span> if SmartScreen appears.
+                        Download DragonIDE directly from official GitHub releases.
+                        Windows installers are not code-signed yet and may trigger
+                        a SmartScreen warning. Verify the download source before
+                        installing.
                     </p>
+
                 </div>
 
                 {/* OS Switcher */}
