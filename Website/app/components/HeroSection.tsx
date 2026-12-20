@@ -109,7 +109,7 @@ export default function HeroSection() {
         <section ref={root} aria-labelledby="hero-title" className="relative overflow-hidden px-6 pb-16 pt-16 sm:pt-24">
 
             <div className="mx-auto max-w-6xl">
-                <div className="hero-eyebrow flex flex-wrap justify-between gap-3 border-t border-zinc-800 pt-4 text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-500">
+                <div className="hero-eyebrow flex flex-wrap justify-between gap-3 border-t border-zinc-800 pt-4 text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-400">
 
                     <span>DragonIDE / Desktop editor</span>
                     <span>Rust + Tauri 2</span>
@@ -149,12 +149,12 @@ export default function HeroSection() {
                                 DragonIDE - Demo
                             </span>
 
-                            <span className="text-[10px] uppercase tracking-wider text-zinc-500">MP4</span>
+                            <span className="text-[10px] uppercase tracking-wider text-zinc-400">MP4</span>
                         </div>
 
                         <video ref={videoRef} src="/demo.mp4" muted loop playsInline controls preload="metadata" aria-label="DragonIDE editor demonstration" className="block aspect-video w-full bg-[#09090b] object-contain" />
 
-                        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800 px-4 py-3 text-xs text-zinc-500">
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800 px-4 py-3 text-xs text-zinc-400">
                             <span>Actual DragonIDE interface</span>
                             <span>Recorded product demo</span>
                         </div>
