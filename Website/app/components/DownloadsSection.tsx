@@ -86,7 +86,7 @@ export default function DownloadsSection() {
         }).then((data) => {
             if (!active) return;
             const published = data.filter((r) => !r.prerelease);
-            setReleases(published.length > 0 ? published : data);
+            setReleases(published);
             setLoading(false);
         }).catch((err: unknown) => {
             if (!active) return;
@@ -162,6 +162,16 @@ export default function DownloadsSection() {
                 <div className="mt-8 rounded-xl border border-zinc-800 bg-zinc-900/40 p-6 text-sm text-zinc-300">
                     Could not fetch release list automatically ({error}).{" "}
                     <a href="https://github.com/cyberworrier8088/DragonIDE/releases/latest" target="_blank" rel="noreferrer" className="text-[#a78bfa] underline">Open latest release assets</a>
+                </div>
+            )}
+
+            {!loading && !error && releases.length === 0 && (
+                <div className="mt-8 rounded-xl border border-zinc-800 bg-zinc-900/40 p-6">
+                    <p className="text-sm font-medium text-zinc-200">No stable release is available yet.</p>
+
+                    <p className="mt-2 text-sm text-zinc-400">DragonIDE is still being prepared for its next public release.</p>
+
+                    <a href="https://github.com/cyberworrier8088/DragonIDE/releases" target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm font-medium text-[#a78bfa] hover:underline">View all releases</a>
                 </div>
             )}
 
