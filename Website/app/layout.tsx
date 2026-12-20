@@ -15,10 +15,44 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+
 export const metadata: Metadata = {
-  title: "DragonIDE - Lightweight Rust & Tauri code editor",
-  description: "A small desktop code editor built with Rust and Tauri 2. 1.2 MB Windows installer, built-in terminal, git, phone mode, and AI autocomplete",
+  title: "DragonIDE — Lightweight Code Editor",
+  description:
+    "DragonIDE is a lightweight desktop code editor built with Rust and Tauri. Write and run code, manage Git, search projects, and use an integrated terminal.",
+
+  applicationName: "DragonIDE",
+
+  keywords: [
+    "DragonIDE",
+    "code editor",
+    "lightweight IDE",
+    "Rust",
+    "Tauri",
+    "developer tools",
+  ],
+
+  openGraph: {
+    title: "DragonIDE — Code without the weight",
+    description:
+      "A lightweight desktop editor with Git, terminal, project search, and code execution. Built with Rust and Tauri.",
+    siteName: "DragonIDE",
+    type: "website",
+  },
+
+  twitter: {
+    card: "summary",
+    title: "DragonIDE — Code without the weight",
+    description:
+      "A lightweight desktop code editor built with Rust and Tauri.",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
+
 
 export default function RootLayout({
   children,
