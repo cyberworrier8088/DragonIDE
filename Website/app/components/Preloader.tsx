@@ -33,26 +33,26 @@ export default function Preloader() {
             timeline.fromTo(
                 ".preloader-logo",
                 { opacity: 0, y: 24, scale: 0.92 },
-                { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power1.out"}
+                { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "power1.out" }
             ).fromTo(
                 ".preloader-label",
-                { opacity: 0, y: 8},
-                { opacity: 1, y: 0, duration: 0.4, ease: "power1.out"},
+                { opacity: 0, y: 8 },
+                { opacity: 1, y: 0, duration: 0.4, ease: "power1.out" },
                 "-=0.3"
             ).fromTo(
                 ".preloader-progress",
                 { scaleX: 0 },
-                { scaleX: 1, duration: 1.5, ease: "power1.inOut" },
+                { scaleX: 1, duration: 0.65, ease: "power1.inOut" },
                 "-=0.2"
             ).to(
                 ".preloader-content",
-                { opacity: 0, y: -20, duration: 0.3, ease: "power1.in"}
+                { opacity: 0, y: -20, duration: 0.3, ease: "power1.in" }
             ).to(
                 el, {
-                    yPercent: -100,
-                    duration: 0.75,
-                    ease: "power4.inOut",
-                }
+                yPercent: -100,
+                duration: 0.75,
+                ease: "power4.inOut",
+            }
             );
 
             const safetyTimer = window.setTimeout(finishPreloader, 4000);
@@ -77,7 +77,7 @@ export default function Preloader() {
                 <p className="preloader-label">Preparing Something :)</p>
 
                 <div className="preloader-track">
-                    <div className="preloader-progress"/>
+                    <div className="preloader-progress" />
                 </div>
             </div>
         </div>
