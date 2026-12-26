@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DragonIDE Website
+
+The official website for DragonIDE, a lightweight desktop code editor built with Rust and Tauri.
+
+Website: https://dragonide.app
+
+## Description
+
+DragonIDE's website lets visitors explore the editor's features, watch a product demo, and download the latest releases for Windows, macOS, and Linux.
+
+Built with Next.js, TypeScript, Tailwind CSS, and GSAP, the site includes animated sections, a custom cursor, smooth scrolling, and a draggable background music player. Installer information is fetched from GitHub Releases.
 
 ## Getting Started
 
-First, run the development server:
+### Dependencies
+
+- Node.js
+- npm
+- A modern web browser
+
+### Installing
+
+Clone the repository:
+
+```bash
+git clone https://github.com/cyberworrier8088/DragonIDE.git
+```
+
+Navigate to the website directory:
+
+```bash
+cd DragonIDE/Website
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+### Executing program
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To create and run a production build:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+To check the code with ESLint:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Help
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Website does not start**
 
-## Deploy on Vercel
+Check that Node.js and npm are installed, then run `npm install` inside the `Website` directory.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Downloads are not loading**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The download section requests release information from GitHub. Check your internet connection or visit the [DragonIDE releases page](https://github.com/cyberworrier8088/DragonIDE/releases).
+
+**Background music does not start automatically**
+
+Browsers may block audio playback until the visitor interacts with the page. Use the music player's play button.
+
+**Animations are reduced or disabled**
+
+Some animations respect your operating system's reduced-motion preference.
+
+For other problems, [open a GitHub issue](https://github.com/cyberworrier8088/DragonIDE/issues).
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](https://github.com/cyberworrier8088/DragonIDE/blob/main/LICENSE) file for details.
